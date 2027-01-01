@@ -4,35 +4,53 @@ public class IntStackQueue implements IntQueue{
     public IntStackQueue(){
         s1 = new IntArrayStack();
         s2 = new IntArrayStack();
-        // your code here if needed
+    }
+
+    // if s2 is empty, moves all elements from s1 to s2
+    // so that the oldest element is on top of s2
+    private void transfer(){
+        if (s2.empty()) {
+            while (!s1.empty()) {
+                s2.push(s1.pop());
+            }
+        }
     }
 
     @Override
     public void enqueue(int x) {
-        // your code here
+        s1.push(x);
     }
 
     @Override
     public int dequeue() {
-        // your code here
-        return 0;
+        transfer();
+        return s2.pop();
     }
 
     @Override
     public int peek() {
-        // your code here
-        return 0;
+        transfer();
+        return s2.peek();
     }
 
     @Override
     public boolean empty() {
-        // your code here
-        return false;
+        return s1.empty() && s2.empty();
     }
 
     @Override
     public String toString() {
-        // your code here if needed
+        // collects all elements in s1 from the oldest to the newest
+        IntStack temp = new IntArrayStack();
+        while (!s1.empty()) {
+            temp.push(s1.pop());
+        }
+        while (!s2.empty()) {
+            s1.push(s2.pop());
+        }
+        while (!temp.empty()) {
+            s1.push(temp.pop());
+        }
         return s1.toString();
     }
 

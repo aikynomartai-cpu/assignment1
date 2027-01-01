@@ -7,22 +7,22 @@ public class IntListQueue implements IntQueue{
 
     @Override
     public void enqueue(int x) {
-
+        queue.addLast(x);
     }
 
     @Override
     public int dequeue() {
-        return 0;
+        return queue.removeFirst();
     }
 
     @Override
     public int peek() {
-        return 0;
+        return queue.get(0);
     }
 
     @Override
     public boolean empty() {
-        return false;
+        return queue.isEmpty();
     }
 
     @Override

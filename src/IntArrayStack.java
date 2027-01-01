@@ -7,22 +7,22 @@ public class IntArrayStack implements IntStack{
 
     @Override
     public void push(int x) {
-
+        stack.addLast(x);
     }
 
     @Override
     public int pop() {
-        return 0;
+        return stack.removeLast();
     }
 
     @Override
     public int peek() {
-        return 0;
+        return stack.get(stack.getSize() - 1);
     }
 
     @Override
     public boolean empty() {
-        return false;
+        return stack.isEmpty();
     }
 
     @Override
