@@ -10,13 +10,21 @@ public class IntArray {
 
     // custom constructor: initializes IntArray from an int[] array
     public IntArray(int [] array){
-        // your code
+        size = array.length;
+        data = new int[Math.max(1, size)];
+        for (int i = 0; i < size; i++) {
+            data[i] = array[i];
+        }
     }
 
     // custom constructor: initializes IntArray from another IntArray
     // the two IntArrays become independent copies of each other
     public IntArray(IntArray array){
-        // your code
+        size = array.size;
+        data = new int[Math.max(1, size)];
+        for (int i = 0; i < size; i++) {
+            data[i] = array.data[i];
+        }
     }
 
     // returns true if the IntArray is empty, otherwise returns false
@@ -65,6 +73,18 @@ public class IntArray {
 
     // adds x at position i
     public void add(int i, int x){
+        if (size == data.length) {
+            int[] buffer = new int[data.length * 2];
+            for (int j = 0; j < size; j++) {
+                buffer[j] = data[j];
+            }
+            data = buffer;
+        }
+        for (int j = size; j > i; j--) {
+            data[j] = data[j - 1];
+        }
+        data[i] = x;
+        size++;
     }
 
     // returns the element at position i
@@ -79,44 +99,66 @@ public class IntArray {
 
     // removes and returns the first element
     public int removeFirst(){
-        // your code here
-        return 0;
+        return remove(0);
     }
 
     // removes and returns the last element
     public int removeLast(){
-        // your code here
-        return 0;
+        return remove(size - 1);
     }
 
     // removes and returns the element at position i
     public int remove(int i){
-        // your code here
-        return 0;
+        int removed = data[i];
+        for (int j = i; j < size - 1; j++) {
+            data[j] = data[j + 1];
+        }
+        size--;
+        return removed;
     }
 
     // returns the position of the first occurrence of x or -1 if x is not found.
     public int indexOf(int x){
-        // your code here
+        for (int i = 0; i < size; i++) {
+            if (data[i] == x) {
+                return i;
+            }
+        }
         return -1;
     }
 
     // returns a copy of the IntArray
     public IntArray clone(){
-        // your code here
-        return null;
+        return new IntArray(this);
     }
 
     // reverses the array in-place
     // e.g. [1, 2, 3] becomes [3, 2, 1]
     public void reverse(){
-        // your code here
+        for (int i = 0; i < size / 2; i++) {
+            int temp = data[i];
+            data[i] = data[size - 1 - i];
+            data[size - 1 - i] = temp;
+        }
     }
 
     // removes duplicates from the array in-place
     // so that [1, 2, 3, 4, 2, 1, 5, 2, 3] becomes [1, 2, 3, 4, 5]
     public void removeDuplicates(){
-        // your code here
+        int count = 0;
+        for (int i = 0; i < size; i++) {
+            boolean found = false;
+            for (int j = 0; j < count; j++) {
+                if (data[j] == data[i]) {
+                    found = true;
+                }
+            }
+            if (!found) {
+                data[count] = data[i];
+                count++;
+            }
+        }
+        size = count;
     }
 
     @Override
